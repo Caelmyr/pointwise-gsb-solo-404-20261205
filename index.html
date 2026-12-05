@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Slit Weave</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="mast">
+    <div><span class="instrument-label">TRILINE ACQUISITION BENCH</span><h1>Slit Weave</h1></div>
+    <nav aria-label="Session controls">
+      <button id="save" type="button">Save</button>
+      <button id="reopen" type="button">Reopen</button>
+      <button id="export" type="button">Session file</button>
+      <label class="button upload">Import session<input id="import" type="file" accept=".json,application/json"></label>
+    </nav>
+  </header>
+  <main>
+    <div class="overview">
+      <p>Three color sensors share a carriage. Inspect where each color actually lands on the original plate.</p>
+      <p id="status" class="status" role="status"></p>
+    </div>
+    <div class="instrument">
+      <section class="panel deck" aria-labelledby="stage-title">
+        <div class="panel-heading"><div><h2 id="stage-title">Optical stage</h2><p id="plate-meta"></p></div><label class="inline">Plate <select id="sample"></select></label></div>
+        <div class="grids">
+          <div><h3>Original plate</h3><div id="original" class="matrix" aria-label="Original color grid"></div></div>
+          <div><h3>Observed pixels</h3><div id="observed" class="matrix" aria-label="Reconstructed pixel grid"></div></div>
+        </div>
+        <div class="legend" aria-label="Observed pixel key"><span><i class="confirmed"></i>Confirmed colors</span><span><i class="empty"></i>Missing colors</span><span><i class="conflict"></i>Conflicting readings</span></div>
+        <details class="custom"><summary>Load a custom plate</summary><label for="custom-grid">Rows of six-digit color codes</label><textarea id="custom-grid" rows="4" spellcheck="false"></textarea><button id="apply-custom" type="button">Load plate</button></details>
+      </section>
+      <section class="panel controls" aria-labelledby="acquire-title">
+        <div class="panel-heading"><div><h2 id="acquire-title">Acquisition</h2><p id="limit-label"></p></div></div>
+        <div class="readouts" aria-label="Live acquisition readings">
+          <div><span>Carriage</span><strong id="center"></strong></div>
+          <div><span>Head</span><strong id="heading"></strong></div>
+          <div><span>Frames</span><strong id="frame-count"></strong></div>
+        </div>
+        <div class="head" aria-label="Physical sensor rows"><div id="sensor-bars"></div><div class="head-probes" id="head-probes"></div></div>
+        <div class="actions">
+          <button id="forward" class="primary" type="button">Scan forward</button><button id="backward" type="button">Scan return</button>
+          <button id="turn" type="button">Rotate head 180°</button><button id="capture" type="button">Capture here</button>
+        </div>
+        <div class="jog" aria-label="Move without sampling"><span>Move without sampling</span><div><button type="button" data-move="-2">−2</button><button type="button" data-move="-1">−1</button><button type="button" data-move="1">+1</button><button type="button" data-move="2">+2</button></div></div>
+        <div class="minor"><button id="undo" type="button">Undo last action</button><button id="clear" type="button">Clear scan</button><label class="button upload">Import raw frame<input id="attach-frame" type="file" accept=".json,application/json"></label></div>
+      </section>
+    </div>
+    <div class="work">
+      <section class="panel" aria-labelledby="evidence-title">
+        <div class="panel-heading"><div><h2 id="evidence-title">Source evidence</h2><p id="coverage-summary"></p></div><label class="inline">Raw frame <select id="frame-select" aria-label="Raw frame"></select></label></div>
+        <div id="raw-frame" class="raw-frame"></div>
+        <div class="selected"><h3 id="point-title">Original point</h3><div id="point-observations"></div></div>
+      </section>
+      <section class="panel" aria-labelledby="delivery-title">
+        <div class="panel-heading"><div><h2 id="delivery-title">Delivery</h2><p id="adopted"></p></div></div>
+        <div class="adopting"><label>First original row<input id="range-start" type="number" min="0" step="1"></label><label>Last original row<input id="range-end" type="number" min="0" step="1"></label><button id="adopt" class="primary" type="button">Adopt rows</button></div>
+        <div class="downloads"><button id="png" type="button">Download PNG</button><button id="csv" type="button">Color sources CSV</button></div>
+        <form id="receipt-form">
+          <h3>Independent receipt</h3><p id="receipt-target"></p>
+          <div class="receipt-fields">
+            <label>Plate ID<input id="receipt-plate" autocomplete="off"></label>
+            <label>Head angle<select id="receipt-head"><option value="">Unrecorded</option><option value="0">0°</option><option value="180">180°</option></select></label>
+            <label>Carriage row<input id="receipt-center" type="number" min="0" step="1"></label>
+            <label>Detector<input id="receipt-detector" type="number" min="0" step="1"></label>
+            <label>Color<select id="receipt-color"><option value="">Unrecorded</option><option>R</option><option>G</option><option>B</option></select></label>
+            <label>Observed code<input id="receipt-value" type="number" min="0" max="255" step="1"></label>
+          </div>
+          <button id="verify" type="submit">Check receipt</button><output id="verdict" aria-live="polite"></output>
+        </form>
+      </section>
+    </div>
+  </main>
+  <script type="module" src="src/app.mjs"></script>
+</body>
+</html>
