@@ -4,6 +4,7 @@ import {start,act,sweep,undo} from './run.mjs';
 import {reconstruct} from './reconstruct.mjs';
 import {adopt,pixelBytes,originCsv,receive} from './delivery.mjs';
 import {pack,unpack,storageKey} from './session.mjs';
+import {parseProtected,planParcel,buildParcel,maskBytes,verifyParcel} from './parcel.mjs';
 
 const get = id => document.getElementById(id);
 const element = (tag,content='',style='') => {
@@ -22,6 +23,8 @@ let receipt=null;
 let verdict=null;
 let selection={x:0,y:run.center};
 let frameId=null;
+let parcelPlan=null;
+let parcel=null;
 
 function report(message='',error=false) {
   const status=get('status');
@@ -170,12 +173,16 @@ function transition(next,message) {
     adoption=null;
     receipt=null;
     verdict=null;
+    parcelPlan=null;
+    parcel=null;
+    showParcelVerdict(null);
     populateReceipt();
     model=reconstruct(next.source,next.frames);
     if (added) frameId=next.frames.at(-1).id;
   }
   run=next;
   show({suggest:true});
+  showParcelPlan();
   report(message);
 }
 
@@ -189,11 +196,15 @@ function reset(source) {
 function restore(text) {
   const restored=unpack(text);
   ({run,model,adoption,receipt,verdict}=restored);
+  parcelPlan=null;
+  parcel=null;
+  showParcelVerdict(null);
   populateReceipt();
   selection={x:0,y:run.center};
   frameId=run.frames.at(-1)?.id??null;
   get('custom-grid').value=hexGrid(run.source);
   show({suggest:true});
+  showParcelPlan();
   report(`Reopened ${run.source.name}.`);
 }
 
@@ -268,4 +279,78 @@ get('receipt-form').addEventListener('submit',event=>{
     showReceipt();
   });
 });
+
+function showParcelPlan() {
+  const output=get('parcel-plan-out');
+  get('parcel-build').disabled=!(parcelPlan?.feasible);
+  get('parcel-mask').disabled=!parcel;
+  if (!parcelPlan) { output.textContent=''; output.dataset.result=''; return; }
+  const p=parcelPlan;
+  if (!p.feasible) {
+    const gaps=p.missingMarkers.map(m=>`(${m.x}, ${m.y}) ${m.missingChannels.join('')}`).join('; ');
+    output.dataset.result='rejected';
+    output.textContent=`Infeasible at ${p.budget} frames (${p.exact?'exact search':'greedy search'}). ${p.reason} Missing: ${gaps || 'all protected markers'}.`;
+    return;
+  }
+  const crop=p.crop?`rows ${p.crop.start}–${p.crop.end}`:'no complete crop';
+  output.dataset.result='accepted';
+  output.textContent=`${p.exact?'Exact':'Greedy'} plan · ${p.frameCount}/${p.budget} frames · ${p.completePixels}/${p.totalPixels} fully verified pixels · crop ${crop} · protected ${p.sacrifice.protectedPixelsVerified}/${p.sacrifice.protectedPixelsTotal} · dropped frames [#${p.sacrifice.droppedFrameIds.join(', #')}] · lost ${p.sacrifice.lostConfirmedChannels} confirmed channels, complete rows [${p.sacrifice.lostCompleteRows.join(', ')}]`;
+}
+
+function showParcelVerdict(result) {
+  const box=get('parcel-checks');
+  box.replaceChildren();
+  if (!result) return;
+  const head=element('p','','parcel-verdict');
+  head.dataset.result=result.state;
+  head.textContent=`${result.state[0].toUpperCase()+result.state.slice(1)} · ${result.reason}`;
+  box.append(head);
+  const list=element('ul','','check-list');
+  for (const check of result.checks) {
+    const item=element('li',`${check.ok?'✓':'✕'} ${check.name} — ${check.detail}`);
+    item.dataset.ok=String(check.ok);
+    list.append(item);
+  }
+  box.append(list);
+}
+
+click('parcel-edge',()=>{
+  get('parcel-markers').value=`r0 r${run.source.height-1} c0 c${run.source.width-1}`;
+});
+click('parcel-plan',()=>{
+  parcel=null;
+  const budget=number('parcel-budget');
+  if (budget===null) throw new RangeError('Enter a frame budget.');
+  const protectedPixels=parseProtected(get('parcel-markers').value,run.source);
+  parcelPlan=planParcel(model,run.frames,{budget,protected:protectedPixels});
+  showParcelPlan();
+  showParcelVerdict(null);
+  report(parcelPlan.feasible?'The parcel plan is ready to build.':'The protected markers cannot be certified under this budget.');
+});
+click('parcel-build',()=>guard(()=>{
+  if (!parcelPlan?.feasible) throw new RangeError('Plan a feasible parcel first.');
+  parcel=buildParcel(model,run.frames,parcelPlan,receipt&&verdict?.state==='accepted'?receipt:null);
+  const file=new Blob([JSON.stringify(parcel,null,1)],{type:'application/json'});
+  download(file,`${parcel.plateId}-evidence-${parcel.frameCount}-frames.json`);
+  showParcelPlan();
+  report(`Evidence parcel built from ${parcel.frames.length} raw frames; the device can re-derive every claim.`);
+}));
+click('parcel-mask',()=>guard(()=>{
+  if (!parcel?.crop) throw new RangeError('Build a parcel with a complete crop first.');
+  const canvas=element('canvas');
+  canvas.width=parcel.width;
+  canvas.height=parcel.crop.end-parcel.crop.start+1;
+  const bytes=maskBytes(parcel);
+  canvas.getContext('2d').putImageData(new ImageData(bytes,canvas.width,canvas.height),0,0);
+  canvas.toBlob(blob=>blob?download(blob,`${parcel.plateId}-verified-mask.png`):report('Could not encode PNG.',true));
+}));
+upload('parcel-import',async text=>guard(()=>{
+  const incoming=JSON.parse(text);
+  const result=verifyParcel(incoming,run.source);
+  parcel=result.state==='accepted'?incoming:parcel;
+  showParcelPlan();
+  showParcelVerdict(result);
+  report(result.state==='accepted'?'Parcel re-certified from its own raw frames.':'Parcel failed re-verification.');
+}));
+
 reset(run.source);

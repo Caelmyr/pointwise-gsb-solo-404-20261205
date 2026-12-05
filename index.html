@@ -71,6 +71,22 @@
         </form>
       </section>
     </div>
+    <section class="panel parcel-deck" aria-labelledby="parcel-title">
+      <div class="panel-heading"><div><h2 id="parcel-title">Compact evidence parcel</h2><p>Raw frames the device can re-certify; unverified pixels stay transparent in the mask PNG.</p></div></div>
+      <div class="parcel-controls">
+        <label>Frame budget<input id="parcel-budget" type="number" min="0" step="1" value="8"></label>
+        <label class="parcel-marker">Protected markers<input id="parcel-markers" type="text" placeholder="r1 r6 c0 or x:y points" spellcheck="false"></label>
+        <button id="parcel-plan" class="primary" type="button">Plan under budget</button>
+        <button id="parcel-edge" type="button">Mark plate edges</button>
+      </div>
+      <p id="parcel-plan-out" class="parcel-output" role="status"></p>
+      <div class="parcel-actions">
+        <button id="parcel-build" type="button" disabled>Build evidence parcel</button>
+        <button id="parcel-mask" type="button" disabled>Mask PNG (verified only)</button>
+        <label class="button upload" data-disabled>Verify parcel file<input id="parcel-import" type="file" accept=".json,application/json"></label>
+      </div>
+      <div id="parcel-checks" class="parcel-checks" aria-live="polite"></div>
+    </section>
   </main>
   <script type="module" src="src/app.mjs"></script>
 </body>

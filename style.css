@@ -83,5 +83,21 @@ label.inline { display:flex; align-items:center; }
 #verdict { display:inline; color:var(--muted); font-size:.75rem; margin-left:6px; }
 #verdict[data-result="accepted"] { color:var(--lime); }
 #verdict[data-result="rejected"] { color:var(--yellow); }
-@media (max-width:800px) { .instrument,.work { grid-template-columns:minmax(0,1fr); } .mast, main { width:calc(100% - 26px); } }
-@media (max-width:480px) { .mast { align-items:start; flex-direction:column; gap:12px; } .mast nav { gap:4px; } .mast nav button, .mast nav .button { padding:5px 6px; } .panel { padding:13px; } .grids { gap:8px; } .matrix { padding:4px; } .adopting { grid-template-columns:1fr 1fr; } .adopting button { grid-column:span 2; } }
+.parcel-deck { margin-bottom:24px; }
+.parcel-controls { display:grid; grid-template-columns:minmax(130px,.6fr) minmax(220px,2fr) auto auto; gap:9px; align-items:end; }
+.parcel-controls input { width:100%; }
+.parcel-marker input { font-family:ui-monospace,monospace; font-size:.8rem; }
+.parcel-output { margin:11px 0; min-height:2.6em; font-size:.78rem; color:var(--muted); }
+.parcel-output[data-result="accepted"] { color:var(--lime); }
+.parcel-output[data-result="rejected"] { color:var(--yellow); }
+.parcel-actions { display:flex; flex-wrap:wrap; gap:8px; align-items:center; }
+.parcel-checks { margin-top:11px; }
+.parcel-verdict { font-size:.85rem; margin-bottom:7px; }
+.parcel-verdict[data-result="accepted"] { color:var(--lime); }
+.parcel-verdict[data-result="rejected"] { color:var(--yellow); }
+.check-list { margin:0; padding-left:18px; display:grid; gap:3px; }
+.check-list li { font-size:.74rem; color:var(--muted); font-family:ui-monospace,monospace; }
+.check-list li[data-ok="true"] { color:var(--lime); }
+.check-list li[data-ok="false"] { color:var(--yellow); }
+@media (max-width:800px) { .instrument,.work { grid-template-columns:minmax(0,1fr); } .mast, main { width:calc(100% - 26px); } .parcel-controls { grid-template-columns:1fr 1fr; } }
+@media (max-width:480px) { .mast { align-items:start; flex-direction:column; gap:12px; } .mast nav { gap:4px; } .mast nav button, .mast nav .button { padding:5px 6px; } .panel { padding:13px; } .grids { gap:8px; } .matrix { padding:4px; } .adopting { grid-template-columns:1fr 1fr; } .adopting button { grid-column:span 2; } .parcel-controls { grid-template-columns:1fr; } }
