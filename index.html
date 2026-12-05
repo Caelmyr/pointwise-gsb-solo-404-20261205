@@ -45,6 +45,19 @@
         </div>
         <div class="jog" aria-label="Move without sampling"><span>Move without sampling</span><div><button type="button" data-move="-2">−2</button><button type="button" data-move="-1">−1</button><button type="button" data-move="1">+1</button><button type="button" data-move="2">+2</button></div></div>
         <div class="minor"><button id="undo" type="button">Undo last action</button><button id="clear" type="button">Clear scan</button><label class="button upload">Import raw frame<input id="attach-frame" type="file" accept=".json,application/json"></label></div>
+        <details class="custom fault-panel" id="fault-panel"><summary>Fault table &amp; acquisition plan</summary>
+          <label for="fault-probes">Faulted physical detectors (comma list, by real probe index)</label>
+          <input id="fault-probes" type="text" placeholder="e.g. 0" autocomplete="off">
+          <div class="marker-fields">
+            <label>Keep marker x<input id="marker-x" type="number" min="0" step="1"></label>
+            <label>Keep marker y<input id="marker-y" type="number" min="0" step="1"></label>
+          </div>
+          <div class="fault-actions">
+            <button id="rehearse" type="button">Geometry rehearsal</button>
+            <button id="run-campaign" class="primary" type="button">Run planned campaign (real frames)</button>
+          </div>
+          <p id="plan-summary" class="plan-summary"></p>
+        </details>
       </section>
     </div>
     <div class="work">
@@ -56,7 +69,7 @@
       <section class="panel" aria-labelledby="delivery-title">
         <div class="panel-heading"><div><h2 id="delivery-title">Delivery</h2><p id="adopted"></p></div></div>
         <div class="adopting"><label>First original row<input id="range-start" type="number" min="0" step="1"></label><label>Last original row<input id="range-end" type="number" min="0" step="1"></label><button id="adopt" class="primary" type="button">Adopt rows</button></div>
-        <div class="downloads"><button id="png" type="button">Download PNG</button><button id="csv" type="button">Color sources CSV</button></div>
+        <div class="downloads"><button id="png" type="button">Download PNG</button><button id="csv" type="button">Color sources CSV</button><button id="gap-csv" type="button">Gap manifest CSV</button></div>
         <form id="receipt-form">
           <h3>Independent receipt</h3><p id="receipt-target"></p>
           <div class="receipt-fields">

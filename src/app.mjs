@@ -4,6 +4,10 @@ import {start,act,sweep,undo} from './run.mjs';
 import {reconstruct} from './reconstruct.mjs';
 import {adopt,pixelBytes,originCsv,receive} from './delivery.mjs';
 import {pack,unpack,storageKey} from './session.mjs';
+import {faultTable,gapCsv} from './fault.mjs';
+import {quarantineReconstruct} from './quarantine.mjs';
+import {rehearse,planAcquisition} from './plan.mjs';
+import {executeCampaign} from './campaign.mjs';
 
 const get = id => document.getElementById(id);
 const element = (tag,content='',style='') => {
@@ -16,12 +20,22 @@ const number = id => get(id).value===''?null:Number(get(id).value);
 const colorBars = {R:'#d37566',G:'#87bc75',B:'#86a7d2'};
 
 let run=start(teachingPlate());
-let model=reconstruct(run.source,run.frames);
+let faults=[];
+let model=rebuild(run.source,run.frames,[]);
 let adoption=null;
 let receipt=null;
 let verdict=null;
 let selection={x:0,y:run.center};
 let frameId=null;
+
+function rebuild(source,frames,table=[]) {
+  return table.length ? quarantineReconstruct(source,frames,table) : reconstruct(source,frames);
+}
+function readFaults() {
+  const text=get('fault-probes').value.trim();
+  if (!text) return [];
+  return faultTable(text.split(',').map(word=>Number(word.trim())).filter(word=>word!==''));
+}
 
 function report(message='',error=false) {
   const status=get('status');
@@ -99,6 +113,12 @@ function showPoint() {
     const origins=observation.sources.map(s=>`#${s.frame} ${s.center}·${s.heading}°·D${s.detector} = ${s.value}`).join(' / ');
     line.append(element('strong',channels[index]),element('span',observation.value??observation.state),element('span',origins,'source'));
     evidence.append(line);
+    for (const q of observation.quarantined??[]) {
+      const quarantined=element('div','','source-list quarantined-line');
+      quarantined.append(element('strong',q.channel),element('span','quarantined'),
+        element('span',`#${q.frame} ${q.center}·${q.heading}°·D${q.detector} = ${q.value} (faulted probe, not evidence)`,'source'));
+      evidence.append(quarantined);
+    }
   }
 }
 
@@ -118,7 +138,8 @@ function populateReceipt() {
 function show({suggest=false}={}) {
   const {source,center,heading,limits,frames}=run;
   if (selection.x>=source.width || selection.y>=source.height) selection={x:0,y:center};
-  get('plate-meta').textContent=`${source.id} · ${source.width} × ${source.height} original pixels`;
+  get('plate-meta').textContent=`${source.id} · ${source.width} × ${source.height} original pixels`+
+    (faults.length?` · faulted probes D${faults.join(', D')}`:'');
   const sample=get('sample');
   sample.replaceChildren(...[...plateOptions,...(plateOptions.some(row=>row.id===source.id)?[]:[source])].map(({name,id})=>new Option(name,id)));
   sample.value=source.id;
@@ -161,6 +182,7 @@ function show({suggest=false}={}) {
   get('adopted').textContent=adoption?`Adopted rows ${adoption.start}–${adoption.end} · ${adoption.width} × ${adoption.height}`:'No rows adopted';
   get('receipt-target').textContent=adoption?`Check the blue channel at original point (0, ${adoption.start}).`:'Adopt rows to assign a receipt point.';
   for (const id of ['png','csv','verify']) get(id).disabled=!adoption;
+  get('gap-csv').disabled=!(model.gaps?.length>0);
   showReceipt();
 }
 
@@ -171,7 +193,7 @@ function transition(next,message) {
     receipt=null;
     verdict=null;
     populateReceipt();
-    model=reconstruct(next.source,next.frames);
+    model=rebuild(next.source,next.frames,faults);
     if (added) frameId=next.frames.at(-1).id;
   }
   run=next;
@@ -182,6 +204,9 @@ function transition(next,message) {
 function reset(source) {
   selection={x:0,y:start(source).center};
   frameId=null;
+  faults=[];
+  get('fault-probes').value='';
+  get('plan-summary').textContent='';
   transition(start(source),`Ready to sample ${source.name}.`);
   get('custom-grid').value=hexGrid(source);
 }
@@ -189,6 +214,9 @@ function reset(source) {
 function restore(text) {
   const restored=unpack(text);
   ({run,model,adoption,receipt,verdict}=restored);
+  faults=restored.faults??[];
+  get('fault-probes').value=faults.join(', ');
+  get('plan-summary').textContent='';
   populateReceipt();
   selection={x:0,y:run.center};
   frameId=run.frames.at(-1)?.id??null;
@@ -248,13 +276,53 @@ click('png',()=>{
   canvas.toBlob(blob=>blob?download(blob,filename):report('Could not encode PNG.',true));
 });
 click('csv',()=>download(new Blob([originCsv(model,adoption)],{type:'text/csv;charset=utf-8'}),`${adoption.plateId}-color-sources.csv`));
-click('save',()=>{localStorage.setItem(storageKey,pack(run,adoption,receipt)); report('Saved this scan in the browser.');});
+click('save',()=>{localStorage.setItem(storageKey,pack({...run,faults},adoption,receipt)); report('Saved this scan in the browser.');});
 click('reopen',()=>{
   const text=localStorage.getItem(storageKey);
   if (!text) throw new Error('No scan has been saved in this browser.');
   restore(text);
 });
-click('export',()=>download(new Blob([pack(run,adoption,receipt)],{type:'application/json'}),'slit-weave.json'));
+click('export',()=>download(new Blob([pack({...run,faults},adoption,receipt)],{type:'application/json'}),'slit-weave.json'));
+click('gap-csv',()=>download(new Blob([gapCsv(model.gaps)],{type:'text/csv;charset=utf-8'}),`${run.source.id}-gap-manifest.csv`));
+click('rehearse',()=>guard(()=>{
+  const table=readFaults();
+  const marker=readMarker();
+  const plan=planAcquisition(run.source,table,marker);
+  const r=plan.rehearsal;
+  get('plan-summary').textContent=
+    `Rehearsal only — no colors captured. ${plan.shots} planned frames (rated ${plan.ratedShots}). `+
+    `Confirmed ranges: ${r.ranges.map(x=>`${x.start}–${x.end}`).join(', ')||'none'}. `+
+    `Permanent fault gaps: ${plan.permanentGaps.length}. Marker: ${plan.status}.`;
+  report('Geometry rehearsal finished; run the campaign to acquire real colors.');
+}));
+click('run-campaign',()=>guard(()=>{
+  const table=readFaults();
+  const marker=readMarker();
+  const result=executeCampaign(run.source,table,marker);
+  faults=[...table];
+  run=result.run;
+  model=result.model;
+  adoption=null;
+  receipt=null;
+  verdict=null;
+  populateReceipt();
+  frameId=run.frames.at(-1)?.id??null;
+  get('plan-summary').textContent=
+    `Acquired ${run.frames.length} real frames through faulted probes D${table.join(', D')||'∅'}. `+
+    `Mismatches vs rehearsal: ${result.mismatches.length}. Marker signable: ${result.markerSignable??'n/a'}. `+
+    `Adoptable: ${model.ranges.map(x=>`${x.start}–${x.end}`).join(', ')||'none'}; gaps shown in the manifest.`;
+  show({suggest:true});
+  report('Planned campaign executed with genuine exposures.');
+}));
+function readMarker() {
+  const x=get('marker-x').value===''?null:Number(get('marker-x').value);
+  const y=get('marker-y').value===''?null:Number(get('marker-y').value);
+  if (x===null || y===null) return null;
+  if (!Number.isInteger(x)||!Number.isInteger(y)||x<0||x>=run.source.width||y<0||y>=run.source.height) {
+    throw new RangeError('Choose a marker point on the original plate.');
+  }
+  return {x,y};
+}
 upload('import',restore);
 upload('attach-frame',text=>transition(act(run,{type:'attach-frame',frame:JSON.parse(text)}),'Attached a raw observation.'));
 get('receipt-form').addEventListener('submit',event=>{

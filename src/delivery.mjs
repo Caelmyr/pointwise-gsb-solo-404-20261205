@@ -1,5 +1,29 @@
 import {channels,point} from './sensor.mjs';
 
+// How many DISTINCT PHYSICAL PROBES back a channel reading. Re-reads from the
+// same detector (including same bad probe after a turn) count once.
+export function independentProbes(model, x, y, channel) {
+  const cell = model.rows[y][x][channels.indexOf(channel)];
+  const probes = new Set((cell.sources??[]).filter(source=>!source.quarantined).map(source=>source.detector));
+  return {count:probes.size,detectors:[...probes].sort((a,b)=>a-b)};
+}
+
+// Gaps that remain inside an adopted range. QC requires these to be shown as
+// holes rather than filled with guessed colors; a complete adopted range has none.
+export function regionGaps(model, range) {
+  adopt(model,range);
+  const gaps=[];
+  for (let y=range.start;y<=range.end;y++) {
+    for (let x=0;x<model.width;x++) {
+      for (const [index,channel] of channels.entries()) {
+        const cell=model.rows[y][x][index];
+        if (cell.state!=='confirmed') gaps.push({x,y,channel,state:cell.state});
+      }
+    }
+  }
+  return gaps;
+}
+
 export function adopt(model, range) {
   if (!Number.isInteger(range?.start) || !Number.isInteger(range?.end) || range.end<range.start ||
     !model.ranges.some(row=>row.start<=range.start && row.end>=range.end)) {
