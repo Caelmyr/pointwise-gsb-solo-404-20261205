@@ -1,0 +1,622 @@
+{
+  "task": "gsb_solo_404_6",
+  "plateId": "step-plate",
+  "landscape": {
+    "stripCount": 12,
+    "assignmentsEnumerated": 4096,
+    "optimalCost": [
+      0,
+      0,
+      0
+    ],
+    "optimalAssignmentCount": 1,
+    "zeroConflictAssignmentCount": 1,
+    "bestMask": 4032,
+    "bestHeadings": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      180,
+      180,
+      180,
+      180,
+      180,
+      180
+    ],
+    "optimalMasks": [
+      4032
+    ]
+  },
+  "quarantineRounds": 1,
+  "quarantined": [],
+  "ledger": [
+    {
+      "stripId": "F01",
+      "center": 1,
+      "assignedHeading": 0,
+      "status": "resolved",
+      "outlierCount": 0,
+      "tiedConflict": false,
+      "readingCells": 12,
+      "observedCells": 12,
+      "costAtAssigned": [
+        0,
+        0,
+        0
+      ],
+      "costIfAlternative": [
+        1,
+        12,
+        16
+      ],
+      "flipWouldAdd": {
+        "labelViolations": 1,
+        "conflictKeys": 12,
+        "mismatchPairs": 16
+      },
+      "tags": [
+        "tag-F01-g-anchor"
+      ],
+      "eligibleForDelivery": true
+    },
+    {
+      "stripId": "F02",
+      "center": 2,
+      "assignedHeading": 0,
+      "status": "resolved",
+      "outlierCount": 0,
+      "tiedConflict": false,
+      "readingCells": 12,
+      "observedCells": 12,
+      "costAtAssigned": [
+        0,
+        0,
+        0
+      ],
+      "costIfAlternative": [
+        0,
+        8,
+        8
+      ],
+      "flipWouldAdd": {
+        "labelViolations": 0,
+        "conflictKeys": 8,
+        "mismatchPairs": 8
+      },
+      "tags": [
+        "tag-F02-blue-edge-faded"
+      ],
+      "eligibleForDelivery": true
+    },
+    {
+      "stripId": "F03",
+      "center": 3,
+      "assignedHeading": 0,
+      "status": "resolved",
+      "outlierCount": 0,
+      "tiedConflict": false,
+      "readingCells": 12,
+      "observedCells": 12,
+      "costAtAssigned": [
+        0,
+        0,
+        0
+      ],
+      "costIfAlternative": [
+        1,
+        12,
+        20
+      ],
+      "flipWouldAdd": {
+        "labelViolations": 1,
+        "conflictKeys": 12,
+        "mismatchPairs": 20
+      },
+      "tags": [
+        "tag-F03-g-anchor"
+      ],
+      "eligibleForDelivery": true
+    },
+    {
+      "stripId": "F04",
+      "center": 4,
+      "assignedHeading": 0,
+      "status": "resolved",
+      "outlierCount": 0,
+      "tiedConflict": false,
+      "readingCells": 12,
+      "observedCells": 12,
+      "costAtAssigned": [
+        0,
+        0,
+        0
+      ],
+      "costIfAlternative": [
+        1,
+        12,
+        20
+      ],
+      "flipWouldAdd": {
+        "labelViolations": 1,
+        "conflictKeys": 12,
+        "mismatchPairs": 20
+      },
+      "tags": [
+        "tag-F04-g-anchor"
+      ],
+      "eligibleForDelivery": true
+    },
+    {
+      "stripId": "F05",
+      "center": 5,
+      "assignedHeading": 0,
+      "status": "resolved",
+      "outlierCount": 0,
+      "tiedConflict": false,
+      "readingCells": 12,
+      "observedCells": 12,
+      "costAtAssigned": [
+        0,
+        0,
+        0
+      ],
+      "costIfAlternative": [
+        1,
+        12,
+        16
+      ],
+      "flipWouldAdd": {
+        "labelViolations": 1,
+        "conflictKeys": 12,
+        "mismatchPairs": 16
+      },
+      "tags": [
+        "tag-F05-g-anchor"
+      ],
+      "eligibleForDelivery": true
+    },
+    {
+      "stripId": "F06",
+      "center": 6,
+      "assignedHeading": 0,
+      "status": "resolved",
+      "outlierCount": 0,
+      "tiedConflict": false,
+      "readingCells": 12,
+      "observedCells": 12,
+      "costAtAssigned": [
+        0,
+        0,
+        0
+      ],
+      "costIfAlternative": [
+        1,
+        12,
+        16
+      ],
+      "flipWouldAdd": {
+        "labelViolations": 1,
+        "conflictKeys": 12,
+        "mismatchPairs": 16
+      },
+      "tags": [
+        "tag-F06-g-anchor"
+      ],
+      "eligibleForDelivery": true
+    },
+    {
+      "stripId": "R06",
+      "center": 6,
+      "assignedHeading": 180,
+      "status": "resolved",
+      "outlierCount": 0,
+      "tiedConflict": false,
+      "readingCells": 12,
+      "observedCells": 12,
+      "costAtAssigned": [
+        0,
+        0,
+        0
+      ],
+      "costIfAlternative": [
+        1,
+        12,
+        16
+      ],
+      "flipWouldAdd": {
+        "labelViolations": 1,
+        "conflictKeys": 12,
+        "mismatchPairs": 16
+      },
+      "tags": [
+        "tag-R06-g-anchor"
+      ],
+      "eligibleForDelivery": true
+    },
+    {
+      "stripId": "R05",
+      "center": 5,
+      "assignedHeading": 180,
+      "status": "resolved",
+      "outlierCount": 0,
+      "tiedConflict": false,
+      "readingCells": 12,
+      "observedCells": 12,
+      "costAtAssigned": [
+        0,
+        0,
+        0
+      ],
+      "costIfAlternative": [
+        1,
+        12,
+        16
+      ],
+      "flipWouldAdd": {
+        "labelViolations": 1,
+        "conflictKeys": 12,
+        "mismatchPairs": 16
+      },
+      "tags": [
+        "tag-R05-g-anchor"
+      ],
+      "eligibleForDelivery": true
+    },
+    {
+      "stripId": "R04",
+      "center": 4,
+      "assignedHeading": 180,
+      "status": "resolved",
+      "outlierCount": 0,
+      "tiedConflict": false,
+      "readingCells": 12,
+      "observedCells": 12,
+      "costAtAssigned": [
+        0,
+        0,
+        0
+      ],
+      "costIfAlternative": [
+        1,
+        12,
+        20
+      ],
+      "flipWouldAdd": {
+        "labelViolations": 1,
+        "conflictKeys": 12,
+        "mismatchPairs": 20
+      },
+      "tags": [
+        "tag-R04-g-anchor"
+      ],
+      "eligibleForDelivery": true
+    },
+    {
+      "stripId": "R03",
+      "center": 3,
+      "assignedHeading": 180,
+      "status": "resolved",
+      "outlierCount": 0,
+      "tiedConflict": false,
+      "readingCells": 12,
+      "observedCells": 12,
+      "costAtAssigned": [
+        0,
+        0,
+        0
+      ],
+      "costIfAlternative": [
+        1,
+        12,
+        20
+      ],
+      "flipWouldAdd": {
+        "labelViolations": 1,
+        "conflictKeys": 12,
+        "mismatchPairs": 20
+      },
+      "tags": [
+        "tag-R03-g-anchor"
+      ],
+      "eligibleForDelivery": true
+    },
+    {
+      "stripId": "R02",
+      "center": 2,
+      "assignedHeading": 180,
+      "status": "resolved",
+      "outlierCount": 0,
+      "tiedConflict": false,
+      "readingCells": 12,
+      "observedCells": 12,
+      "costAtAssigned": [
+        0,
+        0,
+        0
+      ],
+      "costIfAlternative": [
+        0,
+        8,
+        8
+      ],
+      "flipWouldAdd": {
+        "labelViolations": 0,
+        "conflictKeys": 8,
+        "mismatchPairs": 8
+      },
+      "tags": [
+        "tag-R02-blue-edge-faded"
+      ],
+      "eligibleForDelivery": true
+    },
+    {
+      "stripId": "R01",
+      "center": 1,
+      "assignedHeading": 180,
+      "status": "resolved",
+      "outlierCount": 0,
+      "tiedConflict": false,
+      "readingCells": 12,
+      "observedCells": 12,
+      "costAtAssigned": [
+        0,
+        0,
+        0
+      ],
+      "costIfAlternative": [
+        1,
+        12,
+        16
+      ],
+      "flipWouldAdd": {
+        "labelViolations": 1,
+        "conflictKeys": 12,
+        "mismatchPairs": 16
+      },
+      "tags": [
+        "tag-R01-g-anchor"
+      ],
+      "eligibleForDelivery": true
+    }
+  ],
+  "labelResolutions": [
+    {
+      "tagId": "tag-F01-g-anchor",
+      "stripId": "F01",
+      "kind": "exact",
+      "assignedHeading": 0,
+      "mapped": {
+        "x": 1,
+        "y": 1
+      },
+      "expected": {
+        "x": 1,
+        "y": 1
+      },
+      "satisfied": true,
+      "pinnedHeading": 0
+    },
+    {
+      "tagId": "tag-F02-blue-edge-faded",
+      "stripId": "F02",
+      "kind": "faded",
+      "assignedHeading": 0,
+      "policy": "symmetric-coverage",
+      "resolution": "The faded mark cannot choose between the circled probes; both cells are independently confirmed in the merged grid, so the delivery marks both symmetric edges instead of forcing one attribution and inheriting the old receipt.",
+      "candidates": [
+        {
+          "detector": 3,
+          "channel": "B",
+          "coord": {
+            "x": 3,
+            "y": 3
+          },
+          "value": 117,
+          "confirmedBy": [
+            "F02",
+            "R04"
+          ]
+        },
+        {
+          "detector": 0,
+          "channel": "B",
+          "coord": {
+            "x": 0,
+            "y": 3
+          },
+          "value": 156,
+          "confirmedBy": [
+            "F02",
+            "R04"
+          ]
+        }
+      ]
+    },
+    {
+      "tagId": "tag-F03-g-anchor",
+      "stripId": "F03",
+      "kind": "exact",
+      "assignedHeading": 0,
+      "mapped": {
+        "x": 1,
+        "y": 3
+      },
+      "expected": {
+        "x": 1,
+        "y": 3
+      },
+      "satisfied": true,
+      "pinnedHeading": 0
+    },
+    {
+      "tagId": "tag-F04-g-anchor",
+      "stripId": "F04",
+      "kind": "exact",
+      "assignedHeading": 0,
+      "mapped": {
+        "x": 1,
+        "y": 4
+      },
+      "expected": {
+        "x": 1,
+        "y": 4
+      },
+      "satisfied": true,
+      "pinnedHeading": 0
+    },
+    {
+      "tagId": "tag-F05-g-anchor",
+      "stripId": "F05",
+      "kind": "exact",
+      "assignedHeading": 0,
+      "mapped": {
+        "x": 1,
+        "y": 5
+      },
+      "expected": {
+        "x": 1,
+        "y": 5
+      },
+      "satisfied": true,
+      "pinnedHeading": 0
+    },
+    {
+      "tagId": "tag-F06-g-anchor",
+      "stripId": "F06",
+      "kind": "exact",
+      "assignedHeading": 0,
+      "mapped": {
+        "x": 1,
+        "y": 6
+      },
+      "expected": {
+        "x": 1,
+        "y": 6
+      },
+      "satisfied": true,
+      "pinnedHeading": 0
+    },
+    {
+      "tagId": "tag-R06-g-anchor",
+      "stripId": "R06",
+      "kind": "exact",
+      "assignedHeading": 180,
+      "mapped": {
+        "x": 1,
+        "y": 6
+      },
+      "expected": {
+        "x": 1,
+        "y": 6
+      },
+      "satisfied": true,
+      "pinnedHeading": 180
+    },
+    {
+      "tagId": "tag-R05-g-anchor",
+      "stripId": "R05",
+      "kind": "exact",
+      "assignedHeading": 180,
+      "mapped": {
+        "x": 1,
+        "y": 5
+      },
+      "expected": {
+        "x": 1,
+        "y": 5
+      },
+      "satisfied": true,
+      "pinnedHeading": 180
+    },
+    {
+      "tagId": "tag-R04-g-anchor",
+      "stripId": "R04",
+      "kind": "exact",
+      "assignedHeading": 180,
+      "mapped": {
+        "x": 1,
+        "y": 4
+      },
+      "expected": {
+        "x": 1,
+        "y": 4
+      },
+      "satisfied": true,
+      "pinnedHeading": 180
+    },
+    {
+      "tagId": "tag-R03-g-anchor",
+      "stripId": "R03",
+      "kind": "exact",
+      "assignedHeading": 180,
+      "mapped": {
+        "x": 1,
+        "y": 3
+      },
+      "expected": {
+        "x": 1,
+        "y": 3
+      },
+      "satisfied": true,
+      "pinnedHeading": 180
+    },
+    {
+      "tagId": "tag-R02-blue-edge-faded",
+      "stripId": "R02",
+      "kind": "faded",
+      "assignedHeading": 180,
+      "policy": "symmetric-coverage",
+      "resolution": "The faded mark cannot choose between the circled probes; both cells are independently confirmed in the merged grid, so the delivery marks both symmetric edges instead of forcing one attribution and inheriting the old receipt.",
+      "candidates": [
+        {
+          "detector": 3,
+          "channel": "B",
+          "coord": {
+            "x": 0,
+            "y": 1
+          },
+          "value": 172,
+          "confirmedBy": [
+            "R02"
+          ]
+        },
+        {
+          "detector": 0,
+          "channel": "B",
+          "coord": {
+            "x": 3,
+            "y": 1
+          },
+          "value": 133,
+          "confirmedBy": [
+            "R02"
+          ]
+        }
+      ]
+    },
+    {
+      "tagId": "tag-R01-g-anchor",
+      "stripId": "R01",
+      "kind": "exact",
+      "assignedHeading": 180,
+      "mapped": {
+        "x": 1,
+        "y": 1
+      },
+      "expected": {
+        "x": 1,
+        "y": 1
+      },
+      "satisfied": true,
+      "pinnedHeading": 180
+    }
+  ],
+  "policy": {
+    "assignOnly": "resolved strips enter the delivery run; ambiguous/disputed/unconstrained strips are quarantined and the remainder is re-resolved",
+    "edgeLabels": "faded D0/D3 tags are covered by the symmetric two-edge mark, never forced",
+    "receipt": "receipt re-verified after reassignment via src/delivery.mjs receive(); no prior stamp reused"
+  }
+}

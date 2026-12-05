@@ -1,0 +1,199 @@
+{
+  "task": "gsb_solo_404_6",
+  "generatedAt": "2026-12-05T07:53:00.088Z",
+  "labelCardReads": 1,
+  "assignmentLandscape": {
+    "stripCount": 12,
+    "assignmentsEnumerated": 4096,
+    "optimalCost": [
+      0,
+      0,
+      0
+    ],
+    "optimalAssignmentCount": 1,
+    "zeroConflictAssignmentCount": 1,
+    "bestMask": 4032,
+    "bestHeadings": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      180,
+      180,
+      180,
+      180,
+      180,
+      180
+    ],
+    "optimalMasks": [
+      4032
+    ]
+  },
+  "frameStatuses": {
+    "resolved": 12
+  },
+  "quarantineRounds": 1,
+  "quarantined": [],
+  "disputedOrQuarantined": [],
+  "truthCheck": [
+    {
+      "stripId": "F01",
+      "assigned": 0,
+      "truth": 0,
+      "match": true
+    },
+    {
+      "stripId": "F02",
+      "assigned": 0,
+      "truth": 0,
+      "match": true
+    },
+    {
+      "stripId": "F03",
+      "assigned": 0,
+      "truth": 0,
+      "match": true
+    },
+    {
+      "stripId": "F04",
+      "assigned": 0,
+      "truth": 0,
+      "match": true
+    },
+    {
+      "stripId": "F05",
+      "assigned": 0,
+      "truth": 0,
+      "match": true
+    },
+    {
+      "stripId": "F06",
+      "assigned": 0,
+      "truth": 0,
+      "match": true
+    },
+    {
+      "stripId": "R06",
+      "assigned": 180,
+      "truth": 180,
+      "match": true
+    },
+    {
+      "stripId": "R05",
+      "assigned": 180,
+      "truth": 180,
+      "match": true
+    },
+    {
+      "stripId": "R04",
+      "assigned": 180,
+      "truth": 180,
+      "match": true
+    },
+    {
+      "stripId": "R03",
+      "assigned": 180,
+      "truth": 180,
+      "match": true
+    },
+    {
+      "stripId": "R02",
+      "assigned": 180,
+      "truth": 180,
+      "match": true
+    },
+    {
+      "stripId": "R01",
+      "assigned": 180,
+      "truth": 180,
+      "match": true
+    }
+  ],
+  "truthAllMatch": true,
+  "reconstructionRanges": [
+    {
+      "start": 1,
+      "end": 6
+    }
+  ],
+  "adopted": {
+    "plateId": "step-plate",
+    "start": 1,
+    "end": 6,
+    "width": 4,
+    "height": 6
+  },
+  "frameCountInRun": 12,
+  "receipt": {
+    "entry": {
+      "plateId": "step-plate",
+      "heading": 180,
+      "center": 2,
+      "detector": 3,
+      "channel": "B",
+      "value": 172
+    },
+    "verdict": "accepted",
+    "reason": "Actual position and color match the adopted plate.",
+    "actual": {
+      "x": 0,
+      "y": 1
+    },
+    "expected": 172
+  },
+  "symmetricEdgeReceipt": {
+    "entry": {
+      "plateId": "step-plate",
+      "heading": 180,
+      "center": 2,
+      "detector": 0,
+      "channel": "B",
+      "value": 133
+    },
+    "verdict": "accepted",
+    "reason": "Actual position and color match the adopted plate.",
+    "actual": {
+      "x": 3,
+      "y": 1
+    },
+    "expected": 133
+  },
+  "sessionReopenVerdict": "accepted",
+  "pngChecks": [
+    {
+      "artifact": "native composite",
+      "file": "step-plate-rows-1-6.png",
+      "width": 4,
+      "height": 6,
+      "bytes": 170,
+      "roundTripExact": true
+    },
+    {
+      "artifact": "blue edge stage",
+      "file": "step-plate-edge-blue.png",
+      "width": 168,
+      "height": 204,
+      "bytes": 1000,
+      "roundTripExact": true
+    },
+    {
+      "artifact": "symmetric edge stage",
+      "file": "step-plate-edge-symmetric.png",
+      "width": 168,
+      "height": 204,
+      "bytes": 1080,
+      "roundTripExact": true
+    },
+    {
+      "artifact": "comparison",
+      "file": "step-plate-edge-compare.png",
+      "width": 350,
+      "height": 204,
+      "bytes": 2000,
+      "roundTripExact": true
+    }
+  ],
+  "csvLines": 129
+}

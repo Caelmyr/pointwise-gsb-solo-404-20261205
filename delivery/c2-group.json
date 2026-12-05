@@ -1,0 +1,318 @@
+{
+  "groupId": "step-plate:center-2:forward+return-inverted",
+  "instruction": "Group the Step plate center-2 forward read with the return-scan inverted same-center read; mark a blue edge pattern first, then replace it with the symmetric edge pattern.",
+  "members": [
+    {
+      "role": "center-2 forward read (head 0°)",
+      "stripId": "F02",
+      "canonicalFrameId": 2,
+      "heading": 0,
+      "center": 2
+    },
+    {
+      "role": "return-scan inverted same-center read (head 180°)",
+      "stripId": "R02",
+      "canonicalFrameId": 11,
+      "heading": 180,
+      "center": 2
+    }
+  ],
+  "edgeStaging": {
+    "stage1BlueEdge": {
+      "image": "step-plate-edge-blue.png",
+      "mark": "one cobalt selvedge on the x=0 edge + sky outline of the blue receipt anchor",
+      "anchor": {
+        "original": {
+          "x": 0,
+          "y": 1,
+          "channel": "B"
+        },
+        "detector": 3,
+        "channel": "B",
+        "heading": 180,
+        "center": 2,
+        "value": 172,
+        "receiptVerdict": "accepted"
+      }
+    },
+    "stage2SymmetricEdge": {
+      "image": "step-plate-edge-symmetric.png",
+      "mark": "pixel-mirror-symmetric blue selvedges on both circled edge probes D3 and D0, both anchors outlined",
+      "anchors": [
+        {
+          "original": {
+            "x": 0,
+            "y": 1,
+            "channel": "B"
+          },
+          "detector": 3,
+          "channel": "B",
+          "heading": 180,
+          "center": 2,
+          "value": 172,
+          "receiptVerdict": "accepted"
+        },
+        {
+          "original": {
+            "x": 3,
+            "y": 1,
+            "channel": "B"
+          },
+          "detector": 0,
+          "channel": "B",
+          "heading": 180,
+          "center": 2,
+          "value": 133,
+          "receiptVerdict": "accepted"
+        }
+      ]
+    },
+    "comparison": "step-plate-edge-compare.png"
+  },
+  "mappedCells": {
+    "F02": [
+      {
+        "detector": 0,
+        "channel": "R",
+        "value": 30,
+        "x": 0,
+        "y": 1
+      },
+      {
+        "detector": 0,
+        "channel": "G",
+        "value": 58,
+        "x": 0,
+        "y": 2
+      },
+      {
+        "detector": 0,
+        "channel": "B",
+        "value": 156,
+        "x": 0,
+        "y": 3
+      },
+      {
+        "detector": 1,
+        "channel": "R",
+        "value": 37,
+        "x": 1,
+        "y": 1
+      },
+      {
+        "detector": 1,
+        "channel": "G",
+        "value": 69,
+        "x": 1,
+        "y": 2
+      },
+      {
+        "detector": 1,
+        "channel": "B",
+        "value": 143,
+        "x": 1,
+        "y": 3
+      },
+      {
+        "detector": 2,
+        "channel": "R",
+        "value": 44,
+        "x": 2,
+        "y": 1
+      },
+      {
+        "detector": 2,
+        "channel": "G",
+        "value": 80,
+        "x": 2,
+        "y": 2
+      },
+      {
+        "detector": 2,
+        "channel": "B",
+        "value": 130,
+        "x": 2,
+        "y": 3
+      },
+      {
+        "detector": 3,
+        "channel": "R",
+        "value": 51,
+        "x": 3,
+        "y": 1
+      },
+      {
+        "detector": 3,
+        "channel": "G",
+        "value": 91,
+        "x": 3,
+        "y": 2
+      },
+      {
+        "detector": 3,
+        "channel": "B",
+        "value": 117,
+        "x": 3,
+        "y": 3
+      }
+    ],
+    "R02": [
+      {
+        "detector": 0,
+        "channel": "R",
+        "value": 91,
+        "x": 3,
+        "y": 3
+      },
+      {
+        "detector": 0,
+        "channel": "G",
+        "value": 91,
+        "x": 3,
+        "y": 2
+      },
+      {
+        "detector": 0,
+        "channel": "B",
+        "value": 133,
+        "x": 3,
+        "y": 1
+      },
+      {
+        "detector": 1,
+        "channel": "R",
+        "value": 84,
+        "x": 2,
+        "y": 3
+      },
+      {
+        "detector": 1,
+        "channel": "G",
+        "value": 80,
+        "x": 2,
+        "y": 2
+      },
+      {
+        "detector": 1,
+        "channel": "B",
+        "value": 146,
+        "x": 2,
+        "y": 1
+      },
+      {
+        "detector": 2,
+        "channel": "R",
+        "value": 77,
+        "x": 1,
+        "y": 3
+      },
+      {
+        "detector": 2,
+        "channel": "G",
+        "value": 69,
+        "x": 1,
+        "y": 2
+      },
+      {
+        "detector": 2,
+        "channel": "B",
+        "value": 159,
+        "x": 1,
+        "y": 1
+      },
+      {
+        "detector": 3,
+        "channel": "R",
+        "value": 70,
+        "x": 0,
+        "y": 3
+      },
+      {
+        "detector": 3,
+        "channel": "G",
+        "value": 58,
+        "x": 0,
+        "y": 2
+      },
+      {
+        "detector": 3,
+        "channel": "B",
+        "value": 172,
+        "x": 0,
+        "y": 1
+      }
+    ]
+  },
+  "fadedLabelResolution": [
+    {
+      "tagId": "tag-F02-blue-edge-faded",
+      "stripId": "F02",
+      "kind": "faded",
+      "assignedHeading": 0,
+      "policy": "symmetric-coverage",
+      "resolution": "The faded mark cannot choose between the circled probes; both cells are independently confirmed in the merged grid, so the delivery marks both symmetric edges instead of forcing one attribution and inheriting the old receipt.",
+      "candidates": [
+        {
+          "detector": 3,
+          "channel": "B",
+          "coord": {
+            "x": 3,
+            "y": 3
+          },
+          "value": 117,
+          "confirmedBy": [
+            "F02",
+            "R04"
+          ]
+        },
+        {
+          "detector": 0,
+          "channel": "B",
+          "coord": {
+            "x": 0,
+            "y": 3
+          },
+          "value": 156,
+          "confirmedBy": [
+            "F02",
+            "R04"
+          ]
+        }
+      ]
+    },
+    {
+      "tagId": "tag-R02-blue-edge-faded",
+      "stripId": "R02",
+      "kind": "faded",
+      "assignedHeading": 180,
+      "policy": "symmetric-coverage",
+      "resolution": "The faded mark cannot choose between the circled probes; both cells are independently confirmed in the merged grid, so the delivery marks both symmetric edges instead of forcing one attribution and inheriting the old receipt.",
+      "candidates": [
+        {
+          "detector": 3,
+          "channel": "B",
+          "coord": {
+            "x": 0,
+            "y": 1
+          },
+          "value": 172,
+          "confirmedBy": [
+            "R02"
+          ]
+        },
+        {
+          "detector": 0,
+          "channel": "B",
+          "coord": {
+            "x": 3,
+            "y": 1
+          },
+          "value": 133,
+          "confirmedBy": [
+            "R02"
+          ]
+        }
+      ]
+    }
+  ]
+}

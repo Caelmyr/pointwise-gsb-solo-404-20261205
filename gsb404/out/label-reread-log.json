@@ -1,0 +1,8 @@
+{
+  "event": "coordinate-label-card-reread",
+  "readCount": 1,
+  "file": "gsb404/data/label-card.json",
+  "bytes": 3968,
+  "consumedBy": "resolveBatch via run-pipeline.mjs",
+  "rule": "No second label lookup; faded disjunctions resolved by grid consistency."
+}

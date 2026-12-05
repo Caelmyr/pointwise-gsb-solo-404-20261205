@@ -1,0 +1,97 @@
+{
+  "plateId": "step-plate",
+  "adoption": {
+    "start": 1,
+    "end": 6,
+    "width": 4,
+    "height": 6
+  },
+  "scale": 26,
+  "canvas": {
+    "width": 168,
+    "height": 204
+  },
+  "stage1BlueEdge": {
+    "file": "step-plate-edge-blue.png",
+    "bands": [
+      {
+        "x": 12,
+        "y": 24,
+        "w": 16,
+        "h": 156
+      }
+    ],
+    "markedPoints": [
+      {
+        "composite": {
+          "col": 0,
+          "row": 0
+        },
+        "original": {
+          "x": 0,
+          "y": 1
+        },
+        "channel": "B",
+        "detector": 3,
+        "head": 180,
+        "center": 2,
+        "value": 172,
+        "role": "blue receipt anchor (D3 -> x=0)"
+      }
+    ]
+  },
+  "stage2SymmetricEdge": {
+    "file": "step-plate-edge-symmetric.png",
+    "bands": [
+      {
+        "x": 12,
+        "y": 24,
+        "w": 16,
+        "h": 156
+      },
+      {
+        "x": 140,
+        "y": 24,
+        "w": 16,
+        "h": 156
+      }
+    ],
+    "markedPoints": [
+      {
+        "composite": {
+          "col": 0,
+          "row": 0
+        },
+        "original": {
+          "x": 0,
+          "y": 1
+        },
+        "channel": "B",
+        "detector": 3,
+        "head": 180,
+        "center": 2,
+        "value": 172,
+        "role": "left symmetric edge (D3 -> x=0)"
+      },
+      {
+        "composite": {
+          "col": 3,
+          "row": 0
+        },
+        "original": {
+          "x": 3,
+          "y": 1
+        },
+        "channel": "B",
+        "detector": 0,
+        "head": 180,
+        "center": 2,
+        "value": 133,
+        "role": "right symmetric edge (D0 -> x=3)"
+      }
+    ]
+  },
+  "comparison": {
+    "file": "step-plate-edge-compare.png"
+  }
+}

@@ -1,0 +1,91 @@
+{
+  "task": "gsb_solo_404_6",
+  "note": "Sealed answer key for the independent verifier only. The resolver never reads this file.",
+  "plateId": "step-plate",
+  "truth": [
+    {
+      "stripId": "F01",
+      "heading": 0,
+      "center": 1,
+      "canonicalFrameId": 1,
+      "pass": "forward"
+    },
+    {
+      "stripId": "F02",
+      "heading": 0,
+      "center": 2,
+      "canonicalFrameId": 2,
+      "pass": "forward"
+    },
+    {
+      "stripId": "F03",
+      "heading": 0,
+      "center": 3,
+      "canonicalFrameId": 3,
+      "pass": "forward"
+    },
+    {
+      "stripId": "F04",
+      "heading": 0,
+      "center": 4,
+      "canonicalFrameId": 4,
+      "pass": "forward"
+    },
+    {
+      "stripId": "F05",
+      "heading": 0,
+      "center": 5,
+      "canonicalFrameId": 5,
+      "pass": "forward"
+    },
+    {
+      "stripId": "F06",
+      "heading": 0,
+      "center": 6,
+      "canonicalFrameId": 6,
+      "pass": "forward"
+    },
+    {
+      "stripId": "R06",
+      "heading": 180,
+      "center": 6,
+      "canonicalFrameId": 7,
+      "pass": "return-inverted"
+    },
+    {
+      "stripId": "R05",
+      "heading": 180,
+      "center": 5,
+      "canonicalFrameId": 8,
+      "pass": "return-inverted"
+    },
+    {
+      "stripId": "R04",
+      "heading": 180,
+      "center": 4,
+      "canonicalFrameId": 9,
+      "pass": "return-inverted"
+    },
+    {
+      "stripId": "R03",
+      "heading": 180,
+      "center": 3,
+      "canonicalFrameId": 10,
+      "pass": "return-inverted"
+    },
+    {
+      "stripId": "R02",
+      "heading": 180,
+      "center": 2,
+      "canonicalFrameId": 11,
+      "pass": "return-inverted"
+    },
+    {
+      "stripId": "R01",
+      "heading": 180,
+      "center": 1,
+      "canonicalFrameId": 12,
+      "pass": "return-inverted"
+    }
+  ]
+}

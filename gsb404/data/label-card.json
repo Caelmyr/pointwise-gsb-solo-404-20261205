@@ -1,0 +1,177 @@
+{
+  "cardId": "gsb404-6-coordinate-tags",
+  "rule": "The card is re-read exactly once by the resolver; faded disjunctions are resolved by grid self-consistency, never by repeated peeking.",
+  "tags": [
+    {
+      "id": "tag-F01-g-anchor",
+      "stripId": "F01",
+      "kind": "exact",
+      "probe": {
+        "detector": 1,
+        "channel": "G"
+      },
+      "coord": {
+        "x": 1,
+        "y": 1
+      },
+      "note": "Legible original-plate coordinate mark beside the strip."
+    },
+    {
+      "id": "tag-F02-blue-edge-faded",
+      "stripId": "F02",
+      "kind": "faded",
+      "channel": "B",
+      "circledProbes": [
+        {
+          "detector": 3
+        },
+        {
+          "detector": 0
+        }
+      ],
+      "note": "Faded pen coordinate mark; only the two circled edge probes survive."
+    },
+    {
+      "id": "tag-F03-g-anchor",
+      "stripId": "F03",
+      "kind": "exact",
+      "probe": {
+        "detector": 1,
+        "channel": "G"
+      },
+      "coord": {
+        "x": 1,
+        "y": 3
+      },
+      "note": "Legible original-plate coordinate mark beside the strip."
+    },
+    {
+      "id": "tag-F04-g-anchor",
+      "stripId": "F04",
+      "kind": "exact",
+      "probe": {
+        "detector": 1,
+        "channel": "G"
+      },
+      "coord": {
+        "x": 1,
+        "y": 4
+      },
+      "note": "Legible original-plate coordinate mark beside the strip."
+    },
+    {
+      "id": "tag-F05-g-anchor",
+      "stripId": "F05",
+      "kind": "exact",
+      "probe": {
+        "detector": 1,
+        "channel": "G"
+      },
+      "coord": {
+        "x": 1,
+        "y": 5
+      },
+      "note": "Legible original-plate coordinate mark beside the strip."
+    },
+    {
+      "id": "tag-F06-g-anchor",
+      "stripId": "F06",
+      "kind": "exact",
+      "probe": {
+        "detector": 1,
+        "channel": "G"
+      },
+      "coord": {
+        "x": 1,
+        "y": 6
+      },
+      "note": "Legible original-plate coordinate mark beside the strip."
+    },
+    {
+      "id": "tag-R06-g-anchor",
+      "stripId": "R06",
+      "kind": "exact",
+      "probe": {
+        "detector": 2,
+        "channel": "G"
+      },
+      "coord": {
+        "x": 1,
+        "y": 6
+      },
+      "note": "Legible original-plate coordinate mark beside the strip."
+    },
+    {
+      "id": "tag-R05-g-anchor",
+      "stripId": "R05",
+      "kind": "exact",
+      "probe": {
+        "detector": 2,
+        "channel": "G"
+      },
+      "coord": {
+        "x": 1,
+        "y": 5
+      },
+      "note": "Legible original-plate coordinate mark beside the strip."
+    },
+    {
+      "id": "tag-R04-g-anchor",
+      "stripId": "R04",
+      "kind": "exact",
+      "probe": {
+        "detector": 2,
+        "channel": "G"
+      },
+      "coord": {
+        "x": 1,
+        "y": 4
+      },
+      "note": "Legible original-plate coordinate mark beside the strip."
+    },
+    {
+      "id": "tag-R03-g-anchor",
+      "stripId": "R03",
+      "kind": "exact",
+      "probe": {
+        "detector": 2,
+        "channel": "G"
+      },
+      "coord": {
+        "x": 1,
+        "y": 3
+      },
+      "note": "Legible original-plate coordinate mark beside the strip."
+    },
+    {
+      "id": "tag-R02-blue-edge-faded",
+      "stripId": "R02",
+      "kind": "faded",
+      "channel": "B",
+      "circledProbes": [
+        {
+          "detector": 3
+        },
+        {
+          "detector": 0
+        }
+      ],
+      "note": "Faded pen coordinate mark; only the two circled edge probes survive."
+    },
+    {
+      "id": "tag-R01-g-anchor",
+      "stripId": "R01",
+      "kind": "exact",
+      "probe": {
+        "detector": 2,
+        "channel": "G"
+      },
+      "coord": {
+        "x": 1,
+        "y": 1
+      },
+      "note": "Legible original-plate coordinate mark beside the strip."
+    }
+  ],
+  "provenance": "Coordinate tags described in the gsb_solo_404_6 work order: credible marks beside strips; faded marks reducible to the two circled edge probes."
+}
